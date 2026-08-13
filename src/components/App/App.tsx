@@ -6,7 +6,7 @@ import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import css from "./App.module.css";
 import type { Movie } from "../../types/movie";
 import { fetchMovies } from "../../services/movieService";
-import {useQuery} from "@tanstack/react-query";
+import {keepPreviousData, useQuery} from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import ReactPaginateModule from "react-paginate";
@@ -37,6 +37,7 @@ const {
   queryKey: ["movies", query, page],
   queryFn: () => fetchMovies(query, page),
   enabled: query !== "",
+  placeholderData: keepPreviousData ,
 });
 
 useEffect(() => {
